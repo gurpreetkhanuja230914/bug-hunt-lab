@@ -6,7 +6,7 @@ def create_order(cart_items, customer):
 
     The customer's cart must NOT change when the order is created.
     """
-    order_items = list(cart_items)
+    order_items = [item.copy() for item in cart_items]
     if customer.get("member"):
         for item in order_items:
             item["price"] = round(item["price"] * (1 - MEMBER_DISCOUNT), 2)
