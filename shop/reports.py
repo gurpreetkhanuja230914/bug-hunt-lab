@@ -6,5 +6,5 @@ def top_sellers(sales, n=2):
     counts = defaultdict(int)
     for sale in sales:
         counts[sale["sku"]] += sale["qty"]
-    ranked = sorted(counts.items(), key=lambda kv: kv[0])
+    ranked = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)
     return ranked[:n]
